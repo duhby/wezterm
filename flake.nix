@@ -56,15 +56,16 @@
             pkg-config
             python3
           ]
-          ++ lib.optional stdenv.isDarwin perl;
+          ++ lib.optional stdenv.hostPlatform.isDarwin perl;
 
         buildInputs = with pkgs;
           [
             fontconfig
             openssl
             zlib
+            zstd
           ]
-          ++ lib.optionals stdenv.isLinux [
+          ++ lib.optionals stdenv.hostPlatform.isLinux [
             libxkbcommon
             wayland
 
@@ -75,7 +76,7 @@
             libxcb-keysyms
             libxcb-wm # contains xcb-ewmh among others
           ]
-          ++ lib.optionals stdenv.isDarwin [
+          ++ lib.optionals stdenv.hostPlatform.isDarwin [
             libiconv
           ];
 
@@ -144,7 +145,7 @@
           auditable = false;
 
           preFixup =
-            lib.optionalString stdenv.isLinux
+            lib.optionalString stdenv.hostPlatform.isLinux
             /*
             bash
             */
@@ -154,7 +155,7 @@
                 --add-needed "${pkgs.vulkan-loader}/lib/libvulkan.so.1" \
                 $out/bin/wezterm-gui
             ''
-            + lib.optionalString stdenv.isDarwin
+            + lib.optionalString stdenv.hostPlatform.isDarwin
             /*
             bash
             */
@@ -259,7 +260,7 @@
                 nightly.latest.rustfmt
                 nightly.latest.rust-analyzer
               ]
-              ++ lib.optionals stdenv.isLinux [
+              ++ lib.optionals stdenv.hostPlatform.isLinux [
                 # For local flatpak builds
                 pkgs.flatpak-builder
                 pkgs.flatpak-builder-tools # for flatpak-cargo-generator
