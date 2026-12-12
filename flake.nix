@@ -63,6 +63,7 @@
             fontconfig
             libgit2
             openssl
+            sqlite
             zlib
             zstd
           ]
