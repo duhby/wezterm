@@ -61,6 +61,7 @@
         buildInputs = with pkgs;
           [
             fontconfig
+            libgit2
             openssl
             zlib
             zstd
